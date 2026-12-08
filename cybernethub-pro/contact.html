@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · CyberNetHub</title>
+  <meta name="description" content="Request a free consultation with CyberNetHub cybersecurity consultants.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("cnh-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Contact</span>
+        <h1>Let's talk about your security</h1>
+        <p>Tell us a little about your needs. We reply within one business day.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split" style="align-items:start">
+        <div>
+          <h2>What happens next</h2>
+          <ol class="checks" style="margin-bottom:1.5rem">
+            <li>We review your request and reply within one business day.</li>
+            <li>A short, no-obligation call to understand your goals.</li>
+            <li>You receive a clear proposal with scope, timeline and cost.</li>
+          </ol>
+          <ul class="contact-list">
+            <li>📧 contact@cybernethub.com</li>
+            <li>📞 +000 000 000 000</li>
+            <li>📍 Your city, Your country</li>
+            <li>🕘 Sunday to Thursday, 9:00 to 17:00</li>
+          </ul>
+          <div class="panel" style="margin-top:1.5rem">
+            <strong>Active security incident?</strong>
+            <p style="margin:0.4rem 0 0">Mark the urgency as "Active incident" in the form and call us directly. Disconnect affected systems from the network but do not power them off.</p>
+          </div>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <div class="form-2">
+            <label>Full name <input type="text" name="name" required autocomplete="name"></label>
+            <label>Work email <input type="email" name="email" required autocomplete="email"></label>
+          </div>
+          <div class="form-2">
+            <label>Company <input type="text" name="company" autocomplete="organization"></label>
+            <label>Company size
+              <select name="size">
+                <option>1-10 employees</option>
+                <option>11-50 employees</option>
+                <option>51-250 employees</option>
+                <option>251-1000 employees</option>
+                <option>1000+ employees</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-2">
+            <label>Service needed
+              <select name="service" id="service">
+                <option>Penetration Testing</option>
+                <option>Vulnerability Assessment</option>
+                <option>Cloud Security</option>
+                <option>Compliance &amp; Audits</option>
+                <option>Incident Response</option>
+                <option>Awareness Training</option>
+                <option>Security assessment follow-up</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+            <label>Urgency
+              <select name="urgency">
+                <option>Just exploring</option>
+                <option>Within 3 months</option>
+                <option>Within 1 month</option>
+                <option>Active incident</option>
+              </select>
+            </label>
+          </div>
+          <label>How can we help? <textarea name="message" id="message" rows="5" required placeholder="Briefly describe your environment and goals. Do not include passwords or sensitive data."></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required> I agree that CyberNetHub may contact me about this request.</label>
+          <button class="btn" type="submit">Send request</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="common.js"></script>
+  <script src="contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Security Tools · CyberNetHub</title>
+  <meta name="description" content="Free browser-based security tools: password analyzer, password generator, hash calculator and phishing link checker.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("cnh-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Free tools</span>
+        <h1>Security tools that run privately</h1>
+        <p>Everything below runs in your browser. Nothing you type is sent anywhere.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow tools-grid">
+
+        <!-- Password analyzer -->
+        <div class="tool" id="analyzer">
+          <h2>🔐 Password analyzer</h2>
+          <p class="sub">Estimate strength and how long an offline attack might take. Do not enter a password you currently use anywhere important.</p>
+          <label class="field">Password to test
+            <div class="row">
+              <input class="grow" type="password" id="pwInput" autocomplete="off" spellcheck="false" placeholder="Type a password to analyze">
+              <button class="btn btn-ghost btn-sm" type="button" id="pwToggle">Show</button>
+            </div>
+          </label>
+          <div class="meter" aria-hidden="true"><i id="pwMeter"></i></div>
+          <strong id="pwLabel">Enter a password</strong>
+          <div class="stats">
+            <div class="stat"><b id="pwBits">0</b><span>bits of entropy (estimate)</span></div>
+            <div class="stat"><b id="pwTime">-</b><span>time to crack*</span></div>
+            <div class="stat"><b id="pwLen">0</b><span>characters</span></div>
+          </div>
+          <div class="flags" id="pwTips"></div>
+          <p class="note">*Assumes a fast offline attack of 10 billion guesses per second against a weak hash. Real-world results vary. Length and randomness matter most; use a password manager and MFA.</p>
+        </div>
+
+        <!-- Generator -->
+        <div class="tool" id="generator">
+          <h2>🎲 Secure password generator</h2>
+          <p class="sub">Uses your browser's cryptographically secure random number generator.</p>
+          <label class="field">Length: <span id="genLenOut">20</span>
+            <input type="range" id="genLen" min="8" max="64" value="20">
+          </label>
+          <div class="chk">
+            <label><input type="checkbox" id="optLower" checked> a-z</label>
+            <label><input type="checkbox" id="optUpper" checked> A-Z</label>
+            <label><input type="checkbox" id="optNum" checked> 0-9</label>
+            <label><input type="checkbox" id="optSym" checked> Symbols</label>
+            <label><input type="checkbox" id="optAmb"> Avoid look-alikes (O, 0, l, 1)</label>
+          </div>
+          <div class="out" id="genOut" aria-live="polite">-</div>
+          <div class="row" style="margin-top:1rem">
+            <button class="btn btn-sm" type="button" id="genBtn">Generate</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="copyBtn">Copy</button>
+            <span class="note" id="copyMsg"></span>
+          </div>
+          <p class="note" id="genBits"></p>
+        </div>
+
+        <!-- Hash -->
+        <div class="tool" id="hasher">
+          <h2>#️⃣ Hash calculator</h2>
+          <p class="sub">Compute SHA-256, SHA-384 and SHA-512 hashes of text, handy for integrity checks.</p>
+          <label class="field">Text
+            <textarea id="hashIn" rows="3" placeholder="Type or paste text"></textarea>
+          </label>
+          <div class="out"><small>SHA-256</small><span id="h256">-</span></div>
+          <div class="out"><small>SHA-384</small><span id="h384">-</span></div>
+          <div class="out"><small>SHA-512</small><span id="h512">-</span></div>
+          <p class="note">Plain SHA hashes are not suitable for storing passwords. Use a slow, salted algorithm such as Argon2, bcrypt or scrypt.</p>
+        </div>
+
+        <!-- URL checker -->
+        <div class="tool" id="urlcheck">
+          <h2>🎣 Phishing link checker</h2>
+          <p class="sub">Paste a suspicious link (do not open it). We look for common warning signs in the address itself.</p>
+          <label class="field">Link
+            <input type="text" id="urlIn" placeholder="https://example.com/login" autocomplete="off" spellcheck="false">
+          </label>
+          <button class="btn btn-sm" type="button" id="urlBtn">Check link</button>
+          <div id="urlResult" aria-live="polite"></div>
+          <p class="note">This checks only the structure of the link. It cannot confirm a site is safe or malicious. When in doubt, go to the website directly by typing its address, and report suspicious messages to your security team.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Need more than a quick check?</h2>
+          <p>Our experts can test your people, applications and infrastructure end to end.</p>
+          <a href="contact.html" class="btn">Talk to us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="common.js"></script>
+  <script src="tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Posture Assessment · CyberNetHub</title>
+  <meta name="description" content="Answer 14 questions to score your security posture across 7 domains and get tailored recommendations.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("cnh-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Free self-assessment</span>
+        <h1>Security Posture Assessment</h1>
+        <p>14 questions across 7 domains. Your answers stay in your browser and are never uploaded.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Quiz -->
+        <div class="quiz" id="quiz">
+          <div class="qmeta"><span id="qDomain"></span><span id="qCount"></span></div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap"><i id="progressBar"></i></div>
+          <fieldset style="border:0">
+            <legend class="qtext" id="qText"></legend>
+            <div class="options" id="options"></div>
+          </fieldset>
+          <div class="qnav">
+            <button class="btn btn-ghost" id="prevBtn" type="button">← Back</button>
+            <button class="btn" id="nextBtn" type="button" disabled>Next →</button>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div id="results" hidden>
+          <div class="card" style="padding:2.2rem">
+            <div class="result">
+              <div class="score-ring">
+                <div class="score-num" id="scoreNum">0</div>
+                <div>out of 100</div>
+                <span class="level" id="scoreLevel"></span>
+                <p class="note" id="scoreText"></p>
+              </div>
+              <canvas class="radar" id="radar" width="420" height="420" role="img" aria-label="Radar chart of domain scores"></canvas>
+            </div>
+            <div class="bars" id="bars"></div>
+          </div>
+
+          <h2 style="margin:2.4rem 0 0.4rem">Priority recommendations</h2>
+          <p class="lead">Weakest domains first. These are general guidance based on your answers.</p>
+          <div class="recs" id="recs"></div>
+
+          <div class="cta-band no-print" style="margin-top:2.5rem">
+            <h2>Want an expert to validate these results?</h2>
+            <p>A short consultation can turn this score into a prioritised, costed plan.</p>
+            <div class="hero-cta">
+              <a class="btn" id="expertLink" href="contact.html">Request an expert review</a>
+              <button class="btn btn-ghost" id="printBtn" type="button">Print / save as PDF</button>
+              <button class="btn btn-ghost" id="retakeBtn" type="button">Retake</button>
+            </div>
+          </div>
+          <p class="note">This self-assessment is an indicative guide only and does not replace a professional security assessment.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="common.js"></script>
+  <script src="assessment.js"></script>
+</body>
+</html>

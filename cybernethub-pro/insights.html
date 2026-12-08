@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights · CyberNetHub</title>
+  <meta name="description" content="Practical cybersecurity guides on MFA, ransomware readiness, cloud security, phishing and compliance.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("cnh-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="siteHeader"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Insights</span>
+        <h1>Practical security guides</h1>
+        <p>Clear advice for decision makers and IT teams, with no jargon and no scare tactics.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="searchbox"><input type="text" id="search" placeholder="Search guides..." aria-label="Search guides"></div>
+        <div class="chips" id="chips"></div>
+        <div class="grid g3" id="grid"></div>
+        <p class="empty" id="empty">No guides match your search.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-box">
+      <button class="icon-btn modal-close" id="mClose" aria-label="Close article">✕</button>
+      <span class="badge" id="mCat"></span>
+      <h2 id="mTitle"></h2>
+      <p class="meta" id="mMeta"></p>
+      <div id="mBody"></div>
+      <p style="margin-top:1.5rem"><a class="btn" href="contact.html">Talk to an expert</a></p>
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+  <script src="common.js"></script>
+  <script src="insights.js"></script>
+</body>
+</html>
